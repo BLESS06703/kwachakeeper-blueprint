@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KwachaKeeper Blueprint</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --accent: #6366f1;
+            --border: #334155;
+            --code-bg: #0d1117;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 4px;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card h2 {
+            color: var(--accent);
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+        
+        .step {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .step:last-child { border-bottom: none; }
+        
+        .step-number {
+            background: var(--accent);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+        
+        .step-content h3 {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+        
+        .step-content p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        
+        .step-content code {
+            display: inline-block;
+            background: var(--code-bg);
+            color: #7dd3fc;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin: 2px 4px 2px 0;
+        }
+        
+        pre {
+            background: var(--code-bg);
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 12px 0;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #c9d1d9;
+        }
+        
+        pre code {
+            background: none;
+            padding: 0;
+            color: #c9d1d9;
+            font-size: 0.85rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: var(--card-bg);
+            position: sticky;
+            top: 0;
+            text-align: left;
+            padding: 12px 8px;
+            border-bottom: 2px solid var(--border);
+            color: var(--accent);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        
+        td code {
+            background: var(--code-bg);
+            color: #7dd3fc;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        
+        .command {
+            color: #7dd3fc;
+        }
+        
+        .comment {
+            color: #8b949e;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 32px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        
+        p {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>KwachaKeeper Blueprint</h1>
+        <p style="color: var(--muted); margin: 8px 0;">Full-Stack Financial Tracker Built on Android</p>
+        <div>
+            <span class="badge">Python</span>
+            <span class="badge">React</span>
+            <span class="badge">SQLite</span>
+            <span class="badge">Tailwind CSS</span>
+            <span class="badge">Font Awesome</span>
+            <span class="badge">Termux</span>
+            <span class="badge">No PC Required</span>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="card">
+            <h2>Project Architecture</h2>
+            <pre><code>Android Device
+  |
+  +-- Termux
+  |     |
+  |     +-- Python API (port 5000)
+  |     |     +-- SQLite Database
+  |     |
+  |     +-- React Dev Server (port 3000)
+  |           +-- Dashboard UI
+  |           +-- Charts (Recharts)
+  |           +-- Icons (Font Awesome)
+  |
+  +-- Acode Editor
+        +-- All source files</code></pre>
+        </div>
+        
+        <div class="card">
+            <h2>Development Steps</h2>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Python Backend Setup</h3>
+                    <p>Created Transaction model with Malawi-specific categories, Database layer with SQLite, and Budget tracking system.</p>
+                    <code>src/models/transaction.py</code>
+                    <code>src/models/database.py</code>
+                    <code>src/models/budget.py</code>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>REST API Server</h3>
+                    <p>Built HTTP server with endpoints for health check, balance, monthly summaries, and transaction CRUD operations.</p>
+                    <code>api_server.py</code>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>React Dashboard Setup</h3>
+                    <p>Initialized Create React App with Tailwind CSS for styling, Recharts for data visualization, and Font Awesome for icons.</p>
+                    <code>npx create-react-app kwacha-dashboard</code>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Dashboard UI Components</h3>
+                    <p>Built responsive cards for balance, income, and expenses. Added spending trends line chart and expense breakdown donut chart.</p>
+                    <code>src/components/Dashboard.js</code>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Add Transaction Modal</h3>
+                    <p>Created modal form with expense/income toggle, category dropdown, amount input, and success animation.</p>
+                    <code>src/components/AddTransaction.js</code>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <h3>Frontend-Backend Integration</h3>
+                    <p>Connected React components to Python API using fetch. Transaction form saves to SQLite and dashboard refreshes with real data.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">7</div>
+                <div class="step-content">
+                    <h3>Blueprint Package Generated</h3>
+                    <p>Created complete documentation with architecture overview, code samples, API reference, and setup instructions.</p>
+                </div>
+            </div>
+        </div>
+        
+       <div class="card">
+    <h2>API Reference</h2>
+    <div style="overflow-x: auto;">
+        <table>
+            <tr>
+                <th>Method</th>
+                <th>Endpoint</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>GET</td>
+                <td><code>/api/health</code></td>
+                <td>Server health check</td>
+            </tr>
+            <tr>
+                <td>GET</td>
+                <td><code>/api/balance</code></td>
+                <td>Current account balance</td>
+            </tr>
+            <tr>
+                <td>GET</td>
+                <td><code>/api/summary</code></td>
+                <td>Monthly income and expenses</td>
+            </tr>
+            <tr>
+                <td>GET</td>
+                <td><code>/api/transactions</code></td>
+                <td>List all transactions</td>
+            </tr>
+            <tr>
+                <td>POST</td>
+                <td><code>/api/transactions</code></td>
+                <td>Create new transaction</td>
+            </tr>
+        </table>
+    </div>
+</div>
+        
+        <div class="card">
+            <h2>Setup Instructions</h2>
+            <p style="margin-bottom:16px;">Follow these steps on any Android device with Termux installed:</p>
+            
+            <h3 style="color:#fff; margin-bottom:8px;">Backend Setup</h3>
+            <pre><code>mkdir ~/KwachaKeeper && cd ~/KwachaKeeper
+mkdir -p src/models
+pip install python-dateutil
+python api_server.py &</code></pre>
+            
+            <h3 style="color:#fff; margin:16px 0 8px;">Frontend Setup</h3>
+            <pre><code>cd ~/
+npx create-react-app kwacha-dashboard
+cd kwacha-dashboard
+npm install react-router-dom recharts date-fns
+npm install @fortawesome/fontawesome-svg-core @fortawesome/free-solid-svg-icons @fortawesome/react-fontawesome
+npm install -D tailwindcss@3 postcss autoprefixer
+npx tailwindcss init -p
+npm start</code></pre>
+            
+            <h3 style="color:#fff; margin:16px 0 8px;">Run Full Stack</h3>
+            <pre><code><span class="comment"># Terminal Session 1: Start API</span>
+cd ~/KwachaKeeper && python api_server.py
+
+<span class="comment"># Terminal Session 2: Start Dashboard</span>
+cd ~/kwacha-dashboard && npm start
+
+<span class="comment"># Open browser to http://localhost:3000</span></code></pre>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Built entirely on Android using Termux and Acode.</p>
+        <p>No PC required. Anyone can replicate this.</p>
+    </div>
+</body>
+</html>
